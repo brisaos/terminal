@@ -35,9 +35,9 @@ LIBS     := $(OS_BUILD)/libui.a \
 SRCS := src/vt.cpp src/pty.cpp src/term_widget.cpp src/main.cpp
 OBJS := $(BUILD_DIR)/vt.o $(BUILD_DIR)/pty.o $(BUILD_DIR)/term_widget.o $(BUILD_DIR)/main.o
 
-.PHONY: all unit-test check clean
+.PHONY: all unit-test check install clean
 
-all: $(BUILD_DIR)/terminal
+all: $(BUILD_DIR)/bterm
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -48,8 +48,15 @@ $(BUILD_DIR)/gfx_%.o: $(BRISA_OS_DIR)/src/gfx/%.cpp | $(BUILD_DIR)
 $(BUILD_DIR)/%.o: src/%.cpp | $(BUILD_DIR)
 	$(MUSL_CXX) $(CXXFLAGS) $(INC_FLAGS) -c $< -o $@
 
-$(BUILD_DIR)/terminal: $(OBJS) $(GFX_OBJS) $(OS_BUILD)/libui.a
+$(BUILD_DIR)/bterm: $(OBJS) $(GFX_OBJS) $(OS_BUILD)/libui.a
 	$(MUSL_CXX) -static $(CXXFLAGS) -Wl,--gc-sections $(OBJS) $(LIBS) -o $@
+
+install: all
+	mkdir -p $(DESTDIR)/bin $(DESTDIR)/usr/share/apps
+	cp $(BUILD_DIR)/bterm $(DESTDIR)/bin/bterm
+	chmod 0755 $(DESTDIR)/bin/bterm
+	cp share/apps/terminal.app $(DESTDIR)/usr/share/apps/terminal.app
+	chmod 0644 $(DESTDIR)/usr/share/apps/terminal.app
 
 unit-test: $(BUILD_DIR)/test_terminal
 	$(abspath $(BUILD_DIR))/test_terminal

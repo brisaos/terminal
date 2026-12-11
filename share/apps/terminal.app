@@ -1,10 +1,10 @@
 # BrisaOS App Descriptor
 id = terminal
-name = Terminal
-name_es = Terminal
+name = bterm
+name_es = bterm
 icon = terminal
-exec = /bin/terminal
-app_id = org.brisa.terminal
+exec = /bin/bterm
+app_id = org.brisa.bterm
 category = System
 mime_types = application/x-shellscript
 extensions = sh

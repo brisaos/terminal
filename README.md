@@ -1,4 +1,4 @@
-# BrisaOS Terminal
+# bterm
 
 Native VT100/xterm Wayland terminal emulator for BrisaOS built with `libui.a` and `musl-gcc`.
 

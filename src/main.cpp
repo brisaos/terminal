@@ -96,9 +96,9 @@ const char *theme_mode_name(ui::ThemeMode m) {
 }
 
 void usage() {
-    printf("Usage: terminal [--theme light|dark|hc] [--lang en|es] [--accent RRGGBB]\n"
-           "                [--font-size N] [--text-scale F] [--width W] [--height H]\n"
-           "                [--maximized] [--no-anim] [-v] [-e CMD...]\n");
+    printf("Usage: bterm [--theme light|dark|hc] [--lang en|es] [--accent RRGGBB]\n"
+           "             [--font-size N] [--text-scale F] [--width W] [--height H]\n"
+           "             [--maximized] [--no-anim] [-v] [-e CMD...]\n");
 }
 
 bool is_spanish() {
@@ -620,13 +620,13 @@ int main(int argc, char **argv) {
             return 0;
         } else if (strcmp(argv[i], "--theme") == 0 && i + 1 < argc) {
             if (!parse_theme_mode(argv[++i], &opts.theme)) {
-                printf("[ERR] terminal: invalid theme '%s'\n", argv[i]);
+                printf("[ERR] bterm: invalid theme '%s'\n", argv[i]);
                 return 1;
             }
             opts.has_theme = true;
         } else if (strcmp(argv[i], "--accent") == 0 && i + 1 < argc) {
             if (!parse_hex_color(argv[++i], &opts.accent)) {
-                printf("[ERR] terminal: invalid accent '%s'\n", argv[i]);
+                printf("[ERR] bterm: invalid accent '%s'\n", argv[i]);
                 return 1;
             }
             opts.has_accent = true;
@@ -700,7 +700,7 @@ int main(int argc, char **argv) {
     state.opts = opts;
 
     if (!state.app.connect()) {
-        printf("[ERR] terminal: failed to connect to Wayland compositor\n");
+        printf("[ERR] bterm: failed to connect to Wayland compositor\n");
         return 1;
     }
 
@@ -726,8 +726,8 @@ int main(int argc, char **argv) {
     }
 
     ui::WindowOptions wopts;
-    wopts.title = "Terminal";
-    wopts.app_id = "org.brisa.terminal";
+    wopts.title = "bterm";
+    wopts.app_id = "org.brisa.bterm";
     wopts.width = opts.width;
     wopts.height = opts.height;
     wopts.min_width = 320;
@@ -772,7 +772,7 @@ int main(int argc, char **argv) {
         if (!state.ready_printed && state.win->configured()) {
             state.ready_printed = true;
             uint32_t sc = (state.win->scale_120() * 100u + 60u) / 120u;
-            printf("[READY] terminal theme=%s lang=%s size=%dx%d phys=%dx%d scale=%u%% tabs=%zu\n",
+            printf("[READY] bterm theme=%s lang=%s size=%dx%d phys=%dx%d scale=%u%% tabs=%zu\n",
                    theme_mode_name(ui::active_theme_mode()), ui::i18n().current_locale(),
                    state.win->width(), state.win->height(), state.win->phys_width(),
                    state.win->phys_height(), static_cast<unsigned>(sc), state.panes.size());
@@ -783,7 +783,7 @@ int main(int argc, char **argv) {
     state.new_tab(opts.cmd_argv);
 
     if (opts.verbose) {
-        printf("[OK] terminal: started (pid=%d)\n", static_cast<int>(getpid()));
+        printf("[OK] bterm: started (pid=%d)\n", static_cast<int>(getpid()));
         fflush(stdout);
     }
 
@@ -800,7 +800,7 @@ int main(int argc, char **argv) {
     state.win = nullptr;
 
     if (opts.verbose) {
-        printf("[OK] terminal: exiting (rc=%d)\n", rc);
+        printf("[OK] bterm: exiting (rc=%d)\n", rc);
         fflush(stdout);
     }
     return rc;
