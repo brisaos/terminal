@@ -1,7 +1,7 @@
 # BrisaOS App Descriptor
 id = terminal
-name = bterm
-name_es = bterm
+name = Brisa Terminal
+name_es = Brisa Terminal
 icon = terminal
 exec = /bin/bterm
 app_id = org.brisa.bterm

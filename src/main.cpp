@@ -726,7 +726,7 @@ int main(int argc, char **argv) {
     }
 
     ui::WindowOptions wopts;
-    wopts.title = "bterm";
+    wopts.title = "Brisa Terminal";
     wopts.app_id = "org.brisa.bterm";
     wopts.width = opts.width;
     wopts.height = opts.height;
