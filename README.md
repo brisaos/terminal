@@ -1,6 +1,11 @@
-# bterm
+# Brisa Terminal (`bterm`)
 
-Native VT100/xterm Wayland terminal emulator for BrisaOS built with `libui.a` and `musl-gcc`.
+[![CI](https://github.com/brisaos/terminal/actions/workflows/ci.yml/badge.svg)](https://github.com/brisaos/terminal/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Native VT100/xterm Wayland terminal emulator for BrisaOS built with `libui.a` and static `musl-gcc`.
+
+- **Binary:** `/bin/bterm`
+- **App ID:** `org.brisa.bterm` (descriptor: [`share/apps/terminal.app`](share/apps/terminal.app))
 
 ## Features
 
@@ -10,10 +15,36 @@ Native VT100/xterm Wayland terminal emulator for BrisaOS built with `libui.a` an
 
 ## Build & Test
 
-Requires an already-built `BrisaOS` repository (`make` in `../os` or `BRISA_OS_DIR=...`):
+Requires Linux x86_64 or WSL2 (Ubuntu 24.04 is the reference) and a checkout of [BrisaOS](https://github.com/brisaos/brisaos), which provides the UI toolkit (`libui.a`) and the graphics libraries. The `Makefile` expects it at `../../os`; set `BRISA_OS_DIR=...` to use another path.
+
+```bash
+sudo apt-get install -y build-essential musl-tools linux-libc-dev bison bzip2 meson ninja-build pkg-config python3-mako curl git
+
+git clone https://github.com/brisaos/brisaos.git os
+git clone https://github.com/brisaos/terminal.git brisa-apps/terminal
+make -C os build-app APP=terminal   # builds libui.a, its dependencies and this app
+cd brisa-apps/terminal
+```
+
+Then, inside this repository:
 
 ```bash
 make check
 make
 make unit-test
 ```
+
+From the BrisaOS repository:
+
+```bash
+make run-app APP=terminal            # run on host Wayland (WSLg/Linux), no QEMU
+bash scripts/test-terminal.sh        # headless QEMU integration test
+```
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Report security issues privately, as described in [`SECURITY.md`](SECURITY.md).
+
+## License
+
+[MIT](LICENSE). The binary links statically against third-party libraries listed in the BrisaOS [third-party licenses](https://github.com/brisaos/brisaos/blob/main/THIRD_PARTY_LICENSES.md). BrisaOS is an independent project, not affiliated with Microsoft.
