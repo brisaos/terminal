@@ -2,7 +2,7 @@
 id = terminal
 name = Brisa Terminal
 name_es = Brisa Terminal
-icon = terminal
+icon = app-terminal
 exec = /bin/bterm
 app_id = org.brisa.bterm
 category = System
